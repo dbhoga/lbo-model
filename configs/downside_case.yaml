@@ -1,0 +1,45 @@
+# Downside case: demand shock in Year 1, slower margin recovery, multiple contraction at exit.
+# All currency figures in $ millions. Rates are decimals (0.05 = 5%).
+# Per-year lists cover the projection years (Year 1, Year 2, ...).
+
+company: Atlas Industrial Co. (hypothetical, downside)
+
+transaction:
+  ltm_revenue: 500.0
+  ltm_ebitda: 100.0
+  entry_multiple: 10.0          # EV / LTM EBITDA
+  existing_debt: 150.0          # refinanced at close
+  existing_cash: 30.0           # used as a source of funds
+  min_cash: 25.0                # cash left on the balance sheet at close and kept as a floor
+  transaction_fee_pct: 0.020    # M&A advisory, legal, etc. (% of enterprise value), expensed
+  financing_fee_pct: 0.025      # debt arrangement fees (% of debt raised), capitalized
+  financing_fee_amort_years: 7  # financing fees amortized straight-line (non-cash, tax deductible)
+  holding_period: 5             # exit year
+  exit_multiple: 9.0            # EV / exit-year EBITDA
+
+operating:
+  revenue_growth: [-0.100, 0.000, 0.030, 0.040, 0.040, 0.030, 0.030]
+  ebitda_margin:  [0.160, 0.170, 0.180, 0.190, 0.195, 0.195, 0.195]
+  da_pct_revenue: 0.030
+  capex_pct_revenue: 0.035
+  nwc_pct_revenue: 0.100        # net working capital as % of revenue
+  tax_rate: 0.25
+
+financing:
+  sofr: [0.0400, 0.0375, 0.0350, 0.0350, 0.0350, 0.0350, 0.0350]
+  average_balance_interest: true  # interest on average balance (circular, solved by iteration)
+  revolver:
+    commitment: 100.0
+    drawn_at_close: 0.0
+    spread: 0.0325
+    sofr_floor: 0.0
+    undrawn_fee: 0.005
+  term_loan:
+    ebitda_multiple: 4.0        # x LTM EBITDA
+    spread: 0.0375
+    sofr_floor: 0.005
+    amortization_pct: 0.01      # mandatory annual amortization, % of original principal
+    cash_sweep_pct: 1.0         # % of excess cash used to prepay the term loan
+  senior_notes:
+    ebitda_multiple: 1.5        # x LTM EBITDA
+    coupon: 0.0825              # fixed, bullet maturity after the hold period
